@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createSession, deleteSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { demoAccounts, demoLoginEnabled } from "@/lib/demo";
 import { hashPassword, verifyPassword } from "@/lib/password";
 
 export type AuthState = {
@@ -53,6 +54,22 @@ export async function login(prevState: AuthState, formData: FormData): Promise<A
   const user = await prisma.user.findUnique({ where: { email } });
   if (!user || !(await verifyPassword(password, user.passwordHash))) {
     return { error: "Nieprawidłowy e-mail lub hasło.", values: { email } };
+  }
+
+  await createSession(user.id);
+  redirect("/");
+}
+
+// Wejście na konto testowe jednym kliknięciem (tylko w trybie deweloperskim)
+export async function demoLogin(formData: FormData) {
+  const account = demoAccounts.find((a) => a.email === formData.get("email"));
+  if (!demoLoginEnabled || !account) {
+    redirect("/login");
+  }
+
+  const user = await prisma.user.findUnique({ where: { email: account.email } });
+  if (!user) {
+    redirect("/login");
   }
 
   await createSession(user.id);
