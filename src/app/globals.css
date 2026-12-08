@@ -3,3 +3,26 @@
 body {
   @apply bg-slate-50 text-slate-900;
 }
+
+/* klasy używane w formularzach */
+@layer components {
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-700;
+  }
+
+  .input {
+    @apply w-full rounded border border-slate-300 bg-white px-3 py-2 text-sm;
+  }
+
+  .btn {
+    @apply inline-block rounded bg-slate-800 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-60;
+  }
+
+  .field-error {
+    @apply mt-1 text-sm text-red-700;
+  }
+
+  .alert-error {
+    @apply rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800;
+  }
+}
