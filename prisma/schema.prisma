@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Role {
+  ADMIN
+  ANALYST
+  DEVELOPER
+}
+
+enum Priority {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum Status {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum Environment {
+  PRODUCTION
+  STAGING
+  DEVELOPMENT
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(DEVELOPER)
+  createdAt    DateTime @default(now())
+
+  sessions                Session[]
+  reportedVulnerabilities Vulnerability[] @relation("Reporter")
+  assignedVulnerabilities Vulnerability[] @relation("Assignee")
+}
+
+// sesja zalogowanego użytkownika (id sesji jest zapisane w ciasteczku)
+model Session {
+  id        String   @id
+  userId    Int
+  expiresAt DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// system, w którym zgłaszane są podatności (aplikacja, serwer itp.)
+model System {
+  id          Int         @id @default(autoincrement())
+  name        String      @unique
+  description String?
+  environment Environment
+  createdAt   DateTime    @default(now())
+
+  vulnerabilities Vulnerability[]
+}
+
+model Vulnerability {
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String
+  priority    Priority
+  status      Status    @default(OPEN)
+  dueDate     DateTime?
+  systemId    Int
+  reporterId  Int
+  assigneeId  Int?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  system   System @relation(fields: [systemId], references: [id])
+  reporter User   @relation("Reporter", fields: [reporterId], references: [id])
+  assignee User?  @relation("Assignee", fields: [assigneeId], references: [id])
+}
