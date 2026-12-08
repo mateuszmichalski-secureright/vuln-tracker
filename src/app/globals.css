@@ -4,7 +4,7 @@ body {
   @apply bg-slate-50 text-slate-900;
 }
 
-/* klasy używane w formularzach */
+/* wspólne klasy: formularze, przyciski, linki, tabele */
 @layer components {
   .label {
     @apply mb-1 block text-sm font-medium text-slate-700;

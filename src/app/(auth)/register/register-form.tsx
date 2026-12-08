@@ -16,6 +16,7 @@ export function RegisterForm() {
           id="name"
           name="name"
           required
+          minLength={3}
           maxLength={100}
           autoComplete="name"
           defaultValue={state.values?.name}

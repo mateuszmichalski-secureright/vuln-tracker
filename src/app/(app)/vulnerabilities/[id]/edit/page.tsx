@@ -12,7 +12,7 @@ export default async function EditVulnerabilityPage({ params }: { params: Promis
 
   const { id } = await params;
   const vulnerabilityId = Number(id);
-  if (!Number.isInteger(vulnerabilityId)) {
+  if (!Number.isSafeInteger(vulnerabilityId)) {
     notFound();
   }
 

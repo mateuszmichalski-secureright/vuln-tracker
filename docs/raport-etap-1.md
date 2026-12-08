@@ -3,7 +3,7 @@
 ## Co zostało zrobione
 
 - utworzenie projektu Next.js (TypeScript, Tailwind CSS, ESLint)
-- baza danych SQLite obsługiwana przez Prisma, tabele: `User`, `Session`, `System`, `Vulnerability`
+- baza danych SQLite obsługiwana przez Prismę, tabele: `User`, `Session`, `System`, `Vulnerability`
 - rejestracja konta (nowe konto dostaje rolę Developer)
 - logowanie i wylogowanie – hasła zapisywane jako skrót scrypt z solą, sesja zapisana w bazie i w ciasteczku httpOnly
 - strony aplikacji dostępne tylko po zalogowaniu

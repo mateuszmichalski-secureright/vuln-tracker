@@ -17,7 +17,7 @@ export default async function RegisterPage() {
       <RegisterForm />
       <p className="mt-4 text-sm text-slate-600">
         Masz już konto?{" "}
-        <Link href="/login" className="text-blue-700 hover:underline">
+        <Link href="/login" className="link">
           Zaloguj się
         </Link>
       </p>

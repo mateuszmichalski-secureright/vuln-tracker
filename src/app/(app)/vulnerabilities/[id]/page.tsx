@@ -13,7 +13,7 @@ export default async function VulnerabilityPage({ params }: { params: Promise<{ 
 
   const { id } = await params;
   const vulnerabilityId = Number(id);
-  if (!Number.isInteger(vulnerabilityId)) {
+  if (!Number.isSafeInteger(vulnerabilityId)) {
     notFound();
   }
 

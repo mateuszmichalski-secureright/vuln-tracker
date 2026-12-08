@@ -20,7 +20,7 @@ export default async function LoginPage() {
       <LoginForm />
       <p className="mt-4 text-sm text-slate-600">
         Nie masz konta?{" "}
-        <Link href="/register" className="text-blue-700 hover:underline">
+        <Link href="/register" className="link">
           Zarejestruj się
         </Link>
       </p>

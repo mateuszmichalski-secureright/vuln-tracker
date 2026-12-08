@@ -12,7 +12,7 @@ export default async function EditSystemPage({ params }: { params: Promise<{ id:
 
   const { id } = await params;
   const systemId = Number(id);
-  if (!Number.isInteger(systemId)) {
+  if (!Number.isSafeInteger(systemId)) {
     notFound();
   }
 

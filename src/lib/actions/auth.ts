@@ -14,8 +14,12 @@ export type AuthState = {
 };
 
 const registerSchema = z.object({
-  name: z.string().trim().min(3, "Podaj imię i nazwisko (co najmniej 3 znaki)."),
-  email: z.email("Podaj poprawny adres e-mail."),
+  name: z
+    .string()
+    .trim()
+    .min(3, "Podaj imię i nazwisko (co najmniej 3 znaki).")
+    .max(100, "Imię i nazwisko może mieć najwyżej 100 znaków."),
+  email: z.email("Podaj poprawny adres e-mail.").max(100, "Adres e-mail może mieć najwyżej 100 znaków."),
   password: z.string().min(8, "Hasło musi mieć co najmniej 8 znaków."),
 });
 
