@@ -13,6 +13,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <Link href="/" className="font-semibold">
             VulnTracker
           </Link>
+          <nav className="flex gap-4 text-sm">
+            <Link href="/systems" className="hover:underline">
+              Systemy
+            </Link>
+          </nav>
           <div className="ml-auto flex items-center gap-4 text-sm">
             <span className="text-slate-600">
               {user.name} ({roleLabels[user.role]})

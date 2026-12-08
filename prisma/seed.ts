@@ -13,6 +13,7 @@ const prisma = new PrismaClient({
 const PASSWORD = "Demo123!";
 
 async function main() {
+  await prisma.system.deleteMany();
   await prisma.session.deleteMany();
   await prisma.user.deleteMany();
 
@@ -27,7 +28,37 @@ async function main() {
     ],
   });
 
-  console.log("Dodano konta testowe.");
+  await prisma.system.createMany({
+    data: [
+      {
+        name: "Portal klienta",
+        environment: "PRODUCTION",
+        description: "Serwis internetowy dla klientów: logowanie, faktury, zgłoszenia.",
+      },
+      {
+        name: "API płatności",
+        environment: "PRODUCTION",
+        description: "Usługa REST obsługująca płatności online.",
+      },
+      {
+        name: "CRM Sprzedaż",
+        environment: "PRODUCTION",
+        description: "System do obsługi klientów działu sprzedaży.",
+      },
+      {
+        name: "Intranet",
+        environment: "PRODUCTION",
+        description: "Wewnętrzny portal dla pracowników.",
+      },
+      {
+        name: "Sklep internetowy (staging)",
+        environment: "STAGING",
+        description: "Wersja testowa nowego sklepu internetowego.",
+      },
+    ],
+  });
+
+  console.log("Dodano konta testowe i systemy.");
 }
 
 main()
