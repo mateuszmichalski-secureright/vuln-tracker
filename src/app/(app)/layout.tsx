@@ -14,6 +14,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             VulnTracker
           </Link>
           <nav className="flex gap-4 text-sm">
+            <Link href="/vulnerabilities" className="hover:underline">
+              Podatności
+            </Link>
             <Link href="/systems" className="hover:underline">
               Systemy
             </Link>
