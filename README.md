@@ -13,6 +13,21 @@ Technologie: Next.js (App Router), TypeScript, Tailwind CSS, Prisma, SQLite.
 
 ## Uruchomienie
 
+### W przeglądarce, bez instalowania (GitHub Codespaces)
+
+Wystarczy konto na GitHubie (może być darmowe):
+
+**[Otwórz w GitHub Codespaces](https://codespaces.new/mateuszmichalski-secureright/vuln-tracker?quickstart=1)**
+
+1. Kliknij link, a potem **Create codespace** (przy kolejnym wejściu: **Resume this codespace**).
+2. Poczekaj kilka minut – instalują się zależności i powstaje baza z danymi testowymi. Potem otworzy się edytor, a w terminalu uruchomi się aplikacja.
+3. Gdy pojawi się komunikat o aplikacji na porcie 3000, kliknij **Open in Browser** (po polsku: **Otwórz w przeglądarce**). Jeśli komunikat zniknął, otwórz na dole edytora zakładkę **PORTS** (**PORTY**) i kliknij ikonę globusa przy porcie 3000.
+4. Na stronie logowania kliknij np. „Wejdź jako administrator”.
+
+Codespace działa w ramach darmowego miesięcznego limitu konta, które go utworzyło. Zatrzymuje się sam po 30 minutach bezczynności, a usunąć go można na stronie https://github.com/codespaces.
+
+### Na własnym komputerze
+
 Wymagany Node.js 22.18 lub nowszy.
 
 ```bash

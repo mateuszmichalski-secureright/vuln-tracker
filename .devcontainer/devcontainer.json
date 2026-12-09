@@ -1,0 +1,20 @@
+// Konfiguracja dla GitHub Codespaces: instaluje zależności, tworzy bazę
+// z danymi testowymi i uruchamia aplikację (port 3000), jeśli jeszcze nie działa
+{
+  "name": "VulnTracker",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:5-24-bookworm",
+  "updateContentCommand": "npm install && ([ -f .env ] || cp .env.example .env) && npm run setup",
+  "postAttachCommand": "curl -s -o /dev/null http://localhost:3000 || npm run dev",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "VulnTracker",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["README.md"]
+    }
+  }
+}
